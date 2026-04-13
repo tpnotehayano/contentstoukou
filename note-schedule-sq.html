@@ -1,0 +1,978 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>note投稿スケジュール｜合同会社シンプルクエスチョン様</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Shippori+Mincho:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy:        #1a2456;
+    --navy-mid:    #2b3a7a;
+    --navy-light:  #3d51a3;
+    --navy-pale:   #e8ebf7;
+    --navy-ultra:  #f0f2fb;
+    --gray:        #8a8fa8;
+    --gray-light:  #c8ccdb;
+    --gray-ultra:  #f5f6fa;
+    --white:       #ffffff;
+    --text:        #1a2456;
+    --text-mid:    #4a5278;
+    --text-soft:   #8a8fa8;
+    --border:      #dde0ef;
+
+    /* type colors — light variants on white */
+    --story:       #c45a00;
+    --story-bg:    #fff4ec;
+    --story-border:#ffd4b0;
+    --story-bar:   linear-gradient(135deg,#e87a30,#c45a00);
+
+    --concept:     #1a2456;
+    --concept-bg:  #e8ebf7;
+    --concept-border:#b0bbdf;
+    --concept-bar: linear-gradient(135deg,#3d51a3,#1a2456);
+
+    --case:        #0a7a55;
+    --case-bg:     #e8f7f2;
+    --case-border: #9fd8c6;
+    --case-bar:    linear-gradient(135deg,#1aac7a,#0a7a55);
+
+    --lp:          #9b1a4a;
+    --lp-bg:       #fceef4;
+    --lp-border:   #f0b0cc;
+    --lp-bar:      linear-gradient(135deg,#d4356a,#9b1a4a);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Noto Sans JP', sans-serif;
+    background: var(--gray-ultra);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  /* ── Top bar ── */
+  .topbar {
+    background: var(--navy);
+    padding: 0 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 56px;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    box-shadow: 0 2px 12px rgba(26,36,86,0.18);
+  }
+
+  .topbar-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .topbar-logo {
+    width: 36px; height: 36px;
+    background: var(--white);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Shippori Mincho', serif;
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--navy);
+    letter-spacing: -.02em;
+    flex-shrink: 0;
+  }
+
+  .topbar-name {
+    font-size: 13px;
+    font-weight: 700;
+    color: rgba(255,255,255,0.9);
+    letter-spacing: .04em;
+  }
+
+  .topbar-sub {
+    font-size: 11px;
+    color: rgba(255,255,255,0.5);
+    letter-spacing: .06em;
+  }
+
+  /* ── Wrap ── */
+  .wrap {
+    max-width: 940px;
+    margin: 0 auto;
+    padding: 40px 24px 80px;
+  }
+
+  /* ── Hero ── */
+  .hero {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 32px 36px;
+    margin-bottom: 28px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 24px;
+    box-shadow: 0 2px 16px rgba(26,36,86,0.06);
+  }
+
+  .hero-left {}
+
+  .hero-eyebrow {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: var(--navy-light);
+    margin-bottom: 8px;
+  }
+
+  .hero-title {
+    font-family: 'Shippori Mincho', serif;
+    font-size: clamp(20px, 3vw, 28px);
+    font-weight: 700;
+    color: var(--navy);
+    line-height: 1.35;
+    margin-bottom: 10px;
+  }
+
+  .hero-desc {
+    font-size: 12.5px;
+    color: var(--text-soft);
+    line-height: 1.7;
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 16px;
+    flex-shrink: 0;
+    flex-wrap: wrap;
+  }
+
+  .stat-card {
+    background: var(--navy-ultra);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 20px;
+    text-align: center;
+    min-width: 80px;
+  }
+
+  .stat-num {
+    font-family: 'Shippori Mincho', serif;
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--navy);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+
+  .stat-label {
+    font-size: 10px;
+    color: var(--text-soft);
+    letter-spacing: .06em;
+  }
+
+  /* ── Legend ── */
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 20px;
+    margin-bottom: 28px;
+    padding: 14px 20px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    align-items: center;
+  }
+
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 11.5px;
+    color: var(--text-mid);
+  }
+
+  .legend-dot {
+    width: 10px; height: 10px;
+    border-radius: 3px;
+    flex-shrink: 0;
+  }
+
+  .legend-hint {
+    margin-left: auto;
+    font-size: 11px;
+    color: var(--text-soft);
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  /* ── Week group ── */
+  .week-group {
+    margin-bottom: 20px;
+  }
+
+  .week-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 8px;
+  }
+
+  .week-badge {
+    background: var(--navy);
+    color: var(--white);
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: .15em;
+    padding: 4px 12px;
+    border-radius: 20px;
+  }
+
+  .week-theme {
+    font-size: 12px;
+    color: var(--text-soft);
+  }
+
+  .week-line {
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* ── Table ── */
+  .schedule-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0 4px;
+  }
+
+  .schedule-table th {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--text-soft);
+    padding: 6px 14px;
+    text-align: left;
+    border-bottom: 1.5px solid var(--border);
+  }
+
+  .schedule-row td {
+    background: var(--white);
+    padding: 13px 14px;
+    font-size: 12.5px;
+    color: var(--text);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    vertical-align: middle;
+    transition: background .15s;
+  }
+
+  .schedule-row td:first-child {
+    border-left: 1px solid var(--border);
+    border-radius: 8px 0 0 8px;
+  }
+
+  .schedule-row td:last-child {
+    border-right: 1px solid var(--border);
+    border-radius: 0 8px 8px 0;
+  }
+
+  .schedule-row:hover td {
+    background: var(--navy-ultra);
+  }
+
+  .day-label {
+    font-size: 11px;
+    color: var(--text-soft);
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  .post-title {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--navy);
+    line-height: 1.5;
+  }
+
+  /* ── Type tag ── */
+  .type-tag {
+    display: inline-block;
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: .06em;
+    padding: 3px 9px;
+    border-radius: 20px;
+    white-space: nowrap;
+  }
+
+  .tag-story  { background: var(--story-bg);   color: var(--story);   border: 1px solid var(--story-border); }
+  .tag-concept{ background: var(--concept-bg); color: var(--concept); border: 1px solid var(--concept-border); }
+  .tag-case   { background: var(--case-bg);    color: var(--case);    border: 1px solid var(--case-border); }
+  .tag-lp     { background: var(--lp-bg);      color: var(--lp);      border: 1px solid var(--lp-border); }
+
+  /* ── Chars badge ── */
+  .chars-badge {
+    font-size: 10px;
+    color: var(--text-soft);
+    background: var(--gray-ultra);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 2px 8px;
+    white-space: nowrap;
+  }
+
+  /* ── CTA button ── */
+  .post-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-size: 11.5px;
+    font-weight: 700;
+    font-family: 'Noto Sans JP', sans-serif;
+    cursor: pointer;
+    border: none;
+    transition: all .18s;
+    white-space: nowrap;
+    letter-spacing: .02em;
+  }
+
+  .post-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 14px rgba(26,36,86,0.18);
+    filter: brightness(1.06);
+  }
+
+  .btn-story  { background: var(--story-bar);   color: var(--white); }
+  .btn-concept{ background: var(--concept-bar); color: var(--white); }
+  .btn-case   { background: var(--case-bar);    color: var(--white); }
+  .btn-lp     { background: var(--lp-bar);      color: var(--white); }
+
+  /* ── Modal ── */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(26,36,86,0.45);
+    backdrop-filter: blur(4px);
+    z-index: 200;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+
+  .modal-overlay.open {
+    display: flex;
+    animation: fadeIn .2s ease;
+  }
+
+  @keyframes fadeIn { from{opacity:0} to{opacity:1} }
+
+  .modal {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    max-width: 580px;
+    width: 100%;
+    max-height: 88vh;
+    overflow-y: auto;
+    box-shadow: 0 20px 60px rgba(26,36,86,0.22);
+    animation: slideUp .22s ease;
+  }
+
+  @keyframes slideUp {
+    from{transform:translateY(20px);opacity:0}
+    to{transform:translateY(0);opacity:1}
+  }
+
+  .modal-header {
+    padding: 22px 24px 16px;
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    background: var(--white);
+    z-index: 1;
+  }
+
+  .modal-meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+  }
+
+  .modal-title {
+    font-family: 'Shippori Mincho', serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--navy);
+    line-height: 1.55;
+    padding-right: 32px;
+  }
+
+  .modal-close {
+    position: absolute;
+    top: 18px;
+    right: 18px;
+    width: 30px; height: 30px;
+    border-radius: 50%;
+    background: var(--navy-ultra);
+    border: 1px solid var(--border);
+    color: var(--text-soft);
+    font-size: 14px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all .15s;
+  }
+
+  .modal-close:hover {
+    background: var(--navy-pale);
+    color: var(--navy);
+  }
+
+  .modal-body { padding: 20px 24px 24px; }
+
+  /* ── Template blocks ── */
+  .tmpl-section { margin-bottom: 18px; }
+
+  .tmpl-section-title {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--text-soft);
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .tmpl-section-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  .tmpl-block {
+    background: var(--gray-ultra);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--navy-light);
+    border-radius: 0 8px 8px 0;
+    padding: 12px 14px;
+    margin-bottom: 6px;
+  }
+
+  .tmpl-block-label {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--navy-light);
+    letter-spacing: .06em;
+    margin-bottom: 5px;
+  }
+
+  .tmpl-block-content {
+    font-size: 12.5px;
+    color: var(--text-mid);
+    line-height: 1.8;
+  }
+
+  .tmpl-block-content em {
+    color: var(--navy);
+    font-style: normal;
+    font-weight: 500;
+  }
+
+  .tmpl-block-content strong {
+    color: var(--navy);
+    font-weight: 700;
+  }
+
+  .tmpl-arrow {
+    text-align: center;
+    color: var(--gray-light);
+    font-size: 16px;
+    margin: 2px 0 4px;
+    line-height: 1;
+  }
+
+  .tmpl-note {
+    background: var(--navy-ultra);
+    border: 1px solid var(--navy-pale);
+    border-radius: 8px;
+    padding: 11px 14px;
+    font-size: 12px;
+    color: var(--navy-mid);
+    line-height: 1.7;
+    margin-top: 4px;
+  }
+
+  /* Story accent */
+  .accent-story .tmpl-block { border-left-color: var(--story); }
+  .accent-story .tmpl-block-label { color: var(--story); }
+
+  /* Case accent */
+  .accent-case .tmpl-block { border-left-color: var(--case); }
+  .accent-case .tmpl-block-label { color: var(--case); }
+
+  /* LP accent */
+  .accent-lp .tmpl-block { border-left-color: var(--lp); }
+  .accent-lp .tmpl-block-label { color: var(--lp); }
+
+  /* Scrollbar */
+  .modal::-webkit-scrollbar { width: 4px; }
+  .modal::-webkit-scrollbar-track { background: transparent; }
+  .modal::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+
+  @media (max-width: 640px) {
+    .hero { flex-direction: column; }
+    .hero-stats { width: 100%; }
+    .schedule-table th:nth-child(4),
+    .schedule-table td:nth-child(4) { display: none; }
+    .topbar-sub { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Top bar -->
+<div class="topbar">
+  <div class="topbar-brand">
+    <div class="topbar-logo">SQ</div>
+    <div>
+      <div class="topbar-name">合同会社シンプルクエスチョン様</div>
+      <div class="topbar-sub">NOTE CONTENT STRATEGY</div>
+    </div>
+  </div>
+  <div style="font-size:11px;color:rgba(255,255,255,0.45);letter-spacing:.06em;">フリーランス・個人事業主ターゲット</div>
+</div>
+
+<div class="wrap">
+
+  <!-- Hero -->
+  <div class="hero">
+    <div class="hero-left">
+      <div class="hero-eyebrow">Note 投稿スケジュール</div>
+      <h1 class="hero-title">4週間 × 8記事<br>コンテンツカレンダー</h1>
+      <p class="hero-desc">フリーランス・個人事業主ターゲット｜週2本投稿｜1ヶ月プラン<br>各投稿の「構成を見る」ボタンで記事テンプレートを確認できます。</p>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-card">
+        <div class="stat-num">8</div>
+        <div class="stat-label">総記事数</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">4</div>
+        <div class="stat-label">週間</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">2-3</div>
+        <div class="stat-label">本 / 週</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Legend -->
+  <div class="legend">
+    <div class="legend-item"><div class="legend-dot" style="background:#e87a30;"></div>代表ストーリー</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#1a2456;"></div>概念・教育記事</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#1aac7a;"></div>事例記事</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#d4356a;"></div>LP誘導記事</div>
+    <div class="legend-hint">📌 投稿をタップ → 構成テンプレート表示</div>
+  </div>
+
+  <!-- ===== WEEK 1 ===== -->
+  <div class="week-group">
+    <div class="week-header">
+      <span class="week-badge">WEEK 1</span>
+      <span class="week-theme">まず「人」を知ってもらう週</span>
+      <div class="week-line"></div>
+    </div>
+    <table class="schedule-table">
+      <thead><tr>
+        <th style="width:56px;">曜日</th>
+        <th>記事タイトル</th>
+        <th style="width:100px;">タイプ</th>
+        <th style="width:72px;">文字数</th>
+        <th style="width:120px;">アクション</th>
+      </tr></thead>
+      <tbody>
+        <tr class="schedule-row">
+          <td><span class="day-label">火曜</span></td>
+          <td><span class="post-title">素質と合わない行動をやり続けて消耗した3年間の話</span></td>
+          <td><span class="type-tag tag-story">ストーリー</span></td>
+          <td><span class="chars-badge">1,500字</span></td>
+          <td><button class="post-btn btn-story" onclick="openModal('p1')">構成を見る →</button></td>
+        </tr>
+        <tr class="schedule-row">
+          <td><span class="day-label">木曜</span></td>
+          <td><span class="post-title">なぜ私はフリーランス向けの素質分析を始めたのか</span></td>
+          <td><span class="type-tag tag-story">ストーリー</span></td>
+          <td><span class="chars-badge">1,500字</span></td>
+          <td><button class="post-btn btn-story" onclick="openModal('p2')">構成を見る →</button></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ===== WEEK 2 ===== -->
+  <div class="week-group">
+    <div class="week-header">
+      <span class="week-badge">WEEK 2</span>
+      <span class="week-theme">データで問題提起・関心を引く週</span>
+      <div class="week-line"></div>
+    </div>
+    <table class="schedule-table">
+      <thead><tr>
+        <th style="width:56px;">曜日</th>
+        <th>記事タイトル</th>
+        <th style="width:100px;">タイプ</th>
+        <th style="width:72px;">文字数</th>
+        <th style="width:120px;">アクション</th>
+      </tr></thead>
+      <tbody>
+        <tr class="schedule-row">
+          <td><span class="day-label">火曜</span></td>
+          <td><span class="post-title">フリーランスの平均年収が300万円台な本当の理由</span></td>
+          <td><span class="type-tag tag-concept">教育記事</span></td>
+          <td><span class="chars-badge">2,000字</span></td>
+          <td><button class="post-btn btn-concept" onclick="openModal('p3')">構成を見る →</button></td>
+        </tr>
+        <tr class="schedule-row">
+          <td><span class="day-label">金曜</span></td>
+          <td><span class="post-title">素質と性格は何が違うのか。フリーランスが知っておくべき自己理解の基本</span></td>
+          <td><span class="type-tag tag-concept">教育記事</span></td>
+          <td><span class="chars-badge">2,000字</span></td>
+          <td><button class="post-btn btn-concept" onclick="openModal('p4')">構成を見る →</button></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ===== WEEK 3 ===== -->
+  <div class="week-group">
+    <div class="week-header">
+      <span class="week-badge">WEEK 3</span>
+      <span class="week-theme">具体的な変化を見せる週</span>
+      <div class="week-line"></div>
+    </div>
+    <table class="schedule-table">
+      <thead><tr>
+        <th style="width:56px;">曜日</th>
+        <th>記事タイトル</th>
+        <th style="width:100px;">タイプ</th>
+        <th style="width:72px;">文字数</th>
+        <th style="width:120px;">アクション</th>
+      </tr></thead>
+      <tbody>
+        <tr class="schedule-row">
+          <td><span class="day-label">火曜</span></td>
+          <td><span class="post-title">提案しても断られ続けた営業フリーランスが、素質を知って受注率が上がった話</span></td>
+          <td><span class="type-tag tag-case">事例記事</span></td>
+          <td><span class="chars-badge">2,000字</span></td>
+          <td><button class="post-btn btn-case" onclick="openModal('p5')">構成を見る →</button></td>
+        </tr>
+        <tr class="schedule-row">
+          <td><span class="day-label">金曜</span></td>
+          <td><span class="post-title">自己分析ツールを3つ試しても行動が変わらなかった理由</span></td>
+          <td><span class="type-tag tag-concept">教育記事</span></td>
+          <td><span class="chars-badge">2,000字</span></td>
+          <td><button class="post-btn btn-concept" onclick="openModal('p6')">構成を見る →</button></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ===== WEEK 4 ===== -->
+  <div class="week-group">
+    <div class="week-header">
+      <span class="week-badge">WEEK 4</span>
+      <span class="week-theme">競合差別化・検討層を刺激する週</span>
+      <div class="week-line"></div>
+    </div>
+    <table class="schedule-table">
+      <thead><tr>
+        <th style="width:56px;">曜日</th>
+        <th>記事タイトル</th>
+        <th style="width:100px;">タイプ</th>
+        <th style="width:72px;">文字数</th>
+        <th style="width:120px;">アクション</th>
+      </tr></thead>
+      <tbody>
+        <tr class="schedule-row">
+          <td><span class="day-label">火曜</span></td>
+          <td><span class="post-title">なぜ他のフリーランスのやり方を真似しても上手くいかないのか</span></td>
+          <td><span class="type-tag tag-concept">教育記事</span></td>
+          <td><span class="chars-badge">2,000字</span></td>
+          <td><button class="post-btn btn-concept" onclick="openModal('p7')">構成を見る →</button></td>
+        </tr>
+        <tr class="schedule-row">
+          <td><span class="day-label">木曜</span></td>
+          <td><span class="post-title">年収300万円台で停滞していた個人事業主が、働き方を変えずに収入が上がった話</span></td>
+          <td><span class="type-tag tag-case">事例記事</span></td>
+          <td><span class="chars-badge">2,000字</span></td>
+          <td><button class="post-btn btn-case" onclick="openModal('p8')">構成を見る →</button></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+
+</div><!-- /wrap -->
+
+<!-- ========== MODALS ========== -->
+
+<!-- p1 -->
+<div class="modal-overlay" id="modal-p1">
+<div class="modal accent-story">
+  <div class="modal-header">
+    <div class="modal-meta"><span class="type-tag tag-story">ストーリー</span><span class="chars-badge">1,500字</span><span style="font-size:11px;color:var(--text-soft);">Week 1 ／ 火曜</span></div>
+    <div class="modal-title">素質と合わない行動をやり続けて<br>消耗した3年間の話</div>
+    <button class="modal-close" onclick="closeModal('p1')">✕</button>
+  </div>
+  <div class="modal-body">
+    <div class="tmpl-section"><div class="tmpl-section-title">目的</div>
+      <div class="tmpl-block"><div class="tmpl-block-content">失敗談で<em>共感と親近感</em>を作る。「この人は自分と同じだ」と思わせることで、続く記事・サービスへの信頼の土台を作る。</div></div>
+    </div>
+    <div class="tmpl-section"><div class="tmpl-section-title">構成（1,500字）</div>
+      <div class="tmpl-block"><div class="tmpl-block-label">冒頭｜200字</div><div class="tmpl-block-content">読者の悩みを一言で言語化。<br><em>例）「頑張っているのに、なぜ結果が出ないんだろう——そう思っていた時期が、私にも3年間ありました。」</em></div></div>
+      <div class="tmpl-arrow">↓</div>
+      <div class="tmpl-block"><div class="tmpl-block-label">H2①「あの頃の私は〇〇だった」｜400字</div><div class="tmpl-block-content">• 失敗・消耗していた時期の<strong>具体的なエピソード</strong><br>• 期間・数字を入れてリアリティを出す<br><em>例）「毎月、売上が伸びず…」「正しいとされる方法を実践しても…」</em></div></div>
+      <div class="tmpl-arrow">↓</div>
+      <div class="tmpl-block"><div class="tmpl-block-label">H2②「転機になった気づき」｜500字</div><div class="tmpl-block-content">• 素質と合わない行動をしていたと<strong>気づいた瞬間</strong><br>• 何がきっかけで気づいたか、具体的に描写</div></div>
+      <div class="tmpl-arrow">↓</div>
+      <div class="tmpl-block"><div class="tmpl-block-label">H2③「気づいた後、何が変わったか」｜300字</div><div class="tmpl-block-content">行動・思考・結果がどう変わったか。読者が<em>「自分もそうなれるかも」</em>と感じられる内容に。</div></div>
+      <div class="tmpl-arrow">↓</div>
+      <div class="tmpl-block"><div class="tmpl-block-label">LP誘導｜100字</div><div class="tmpl-block-content"><em>「あなたにも同じような違和感はありませんか？まず30分、話を聞かせてください。」→ LINEリンク</em></div></div>
+    </div>
+    <div class="tmpl-note">💡 <strong>ライター指示：</strong>代表者へのインタビューをもとに執筆。感情の動きを丁寧に描写し、自己啓発的なまとめにならないよう注意。</div>
+  </div>
+</div></div>
+
+<!-- p2 -->
+<div class="modal-overlay" id="modal-p2">
+<div class="modal accent-story">
+  <div class="modal-header">
+    <div class="modal-meta"><span class="type-tag tag-story">ストーリー</span><span class="chars-badge">1,500字</span><span style="font-size:11px;color:var(--text-soft);">Week 1 ／ 木曜</span></div>
+    <div class="modal-title">なぜ私はフリーランス向けの<br>素質分析を始めたのか</div>
+    <button class="modal-close" onclick="closeModal('p2')">✕</button>
+  </div>
+  <div class="modal-body">
+    <div class="tmpl-section"><div class="tmpl-section-title">目的</div>
+      <div class="tmpl-block"><div class="tmpl-block-content">サービスへの<em>想いと信念</em>を伝え、ファン化を促す。Week1第1本が「失敗談」なら、この記事は「使命感」。トーンを前向きに切り替える。</div></div>
+    </div>
+    <div class="tmpl-section"><div class="tmpl-section-title">構成（1,500字）</div>
+      <div class="tmpl-block"><div class="tmpl-block-label">冒頭｜200字</div><div class="tmpl-block-content">市場データで問題提起。<br><em>「日本のフリーランス人口は1,303万人。でもその多くが年収300万円台で苦しんでいます。」</em></div></div>
+      <div class="tmpl-arrow">↓</div>
+      <div class="tmpl-block"><div class="tmpl-block-label">H2①「その原因は努力不足じゃなかった」｜400字</div><div class="tmpl-block-content">フリーランスが稼げない本当の理由＝<strong>素質とのズレ</strong>。代表自身が気づいた経緯を絡めて。</div></div>
+      <div class="tmpl-arrow">↓</div>
+      <div class="tmpl-block"><div class="tmpl-block-label">H2②「素質を知ったら、何が変わるのか」｜400字</div><div class="tmpl-block-content">実際のクライアントの変化を1〜2行で紹介。「行動が変わる」ではなく<em>「選択基準が変わる」</em>という表現で。</div></div>
+      <div class="tmpl-arrow">↓</div>
+      <div class="tmpl-block"><div class="tmpl-block-label">H2③「だから、このサービスを作った」｜400字</div><div class="tmpl-block-content"><em>「一人でも多くのフリーランスに、自分の素質を知ってほしい」</em>という想いで締める。押し売りではなく「一緒に見つける」スタンスを強調。</div></div>
+      <div class="tmpl-arrow">↓</div>
+      <div class="tmpl-block"><div class="tmpl-block-label">LP誘導｜100字</div><div class="tmpl-block-content"><em>「まずは30分、あなたの話を聞かせてください。」→ LINEリンク</em></div></div>
+    </div>
+    <div class="tmpl-note">💡 <strong>ライター指示：</strong>Week1の2本は対になる構成。第1本「失敗談」→ 第2本「使命感」の流れを意識すること。</div>
+  </div>
+</div></div>
+
+<!-- p3 -->
+<div class="modal-overlay" id="modal-p3">
+<div class="modal">
+  <div class="modal-header">
+    <div class="modal-meta"><span class="type-tag tag-concept">教育記事</span><span class="chars-badge">2,000字</span><span style="font-size:11px;color:var(--text-soft);">Week 2 ／ 火曜</span></div>
+    <div class="modal-title">フリーランスの平均年収が<br>300万円台な本当の理由</div>
+    <button class="modal-close" onclick="closeModal('p3')">✕</button>
+  </div>
+  <div class="modal-body">
+    <div class="tmpl-section"><div class="tmpl-section-title">目的</div>
+      <div class="tmpl-block"><div class="tmpl-block-content">データで現実を突きつけ、<em>「原因は努力不足ではなくズレだ」</em>という切り口で問題提起する。拡散・保存されやすい記事。</div></div>
+    </div>
+    <div class="tmpl-section"><div class="tmpl-section-title">使用データ</div>
+      <div class="tmpl-block"><div class="tmpl-block-content">• ランサーズ：自営業系独立の平均年収 <strong>約358万円</strong><br>• 会社員（doda）の平均年収：<strong>414万円</strong><br>• フリーランス人口：<strong>1,303万人</strong>（2024年）</div></div>
+    </div>
+    <div class="tmpl-section"><div class="tmpl-section-title">構成（2,000字）</div>
+      <div class="tmpl-block"><div class="tmpl-block-label">冒頭｜200字</div><div class="tmpl-block-content"><em>「フリーランスの平均年収は、実は会社員より低い——あなたは知っていましたか？」</em></div></div>
+      <div class="tmpl-arrow">↓</div>
+      <div class="tmpl-block"><div class="tmpl-block-label">H2①「多くの人がやってしまっていること」｜500字</div><div class="tmpl-block-content">成功者のやり方を真似する、YouTubeで学ぶ…でも1週間後には元通り、という<em>あるある</em>を描写。</div></div>
+      <div class="tmpl-arrow">↓</div>
+      <div class="tmpl-block"><div class="tmpl-block-label">H2②「本当の原因は『方向性のズレ』」｜600字</div><div class="tmpl-block-content">性格（一時的な状態）と素質（変わらない根本）の違いを説明。<strong>正しい努力でも方向が違えば結果は出ない</strong>という論理展開。</div></div>
+      <div class="tmpl-arrow">↓</div>
+      <div class="tmpl-block"><div class="tmpl-block-label">H2③「素質に合った動き方に変えると何が起きるか」｜500字</div><div class="tmpl-block-content">具体例1つ。<em>「会社員の414万円超えは現実的」</em>という希望で締める。</div></div>
+      <div class="tmpl-arrow">↓</div>
+      <div class="tmpl-block"><div class="tmpl-block-label">まとめ＋LP誘導｜200字</div><div class="tmpl-block-content"><em>「あなたの素質、まず一緒に見てみませんか？」→ LINEリンク</em></div></div>
+    </div>
+    <div class="tmpl-note">💡 <strong>ライター指示：</strong>データは必ず出典を明記。「稼げないのはあなたのせいではない」というトーンを保ちながら問題の本質を伝えること。</div>
+  </div>
+</div></div>
+
+<!-- p4 -->
+<div class="modal-overlay" id="modal-p4">
+<div class="modal">
+  <div class="modal-header">
+    <div class="modal-meta"><span class="type-tag tag-concept">教育記事</span><span class="chars-badge">2,000字</span><span style="font-size:11px;color:var(--text-soft);">Week 2 ／ 金曜</span></div>
+    <div class="modal-title">素質と性格は何が違うのか。<br>フリーランスが知っておくべき自己理解の基本</div>
+    <button class="modal-close" onclick="closeModal('p4')">✕</button>
+  </div>
+  <div class="modal-body">
+    <div class="tmpl-section"><div class="tmpl-section-title">目的</div>
+      <div class="tmpl-block"><div class="tmpl-block-content">サービスの<em>前提概念</em>を理解してもらう。「素質分析」という言葉への違和感を解消し、次の事例記事への橋渡しをする。</div></div>
+    </div>
+    <div class="tmpl-section"><div class="tmpl-section-title">構成（2,000字）</div>
+      <div class="tmpl-block"><div class="tmpl-block-label">冒頭｜200字</div><div class="tmpl-block-content"><em>「MBTIやストレングスファインダーをやったけど、結局どう使えばいいか分からなかった——という人へ。」</em></div></div>
+      <div class="tmpl-arrow">↓</div>
+      <div class="tmpl-block"><div class="tmpl-block-label">H2①「性格診断が行動変容につながらない理由」｜500字</div><div class="tmpl-block-content">性格＝今の自分の状態（環境・人間関係で変わる）。<strong>図解イメージ：</strong>性格 ⇄ 環境で変わる　／　素質 ＝ 変わらない根本。</div></div>
+      <div class="tmpl-arrow">↓</div>
+      <div class="tmpl-block"><div class="tmpl-block-label">H2②「素質には『強み』と『違和感』がある」｜600字</div><div class="tmpl-block-content">• 自然とできる強み：努力せずともできる行動・思考<br>• 違和感：やらなきゃと思っても続かない行動<br><em>「違和感を無視し続けると、自分の良さが埋もれる」</em></div></div>
+      <div class="tmpl-arrow">↓</div>
+      <div class="tmpl-block"><div class="tmpl-block-label">H2③「素質を知ると選択基準が変わる」｜500字</div><div class="tmpl-block-content">フリーランスの仕事の取り方・営業スタイルへの応用イメージを具体例1つで。</div></div>
+      <div class="tmpl-arrow">↓</div>
+      <div class="tmpl-block"><div class="tmpl-block-label">LP誘導｜200字</div><div class="tmpl-block-content"><em>「あなたの素質、気になりましたか？次の記事では実際の事例をご紹介します。」→ 次記事リンク ＋ LINEリンク</em></div></div>
+    </div>
+    <div class="tmpl-note">💡 <strong>ライター指示：</strong>専門用語を使わず、中学生にも伝わる言葉で書くこと。図解の代わりにテキストで視覚的に表現する。</div>
+  </div>
+</div></div>
+
+<!-- p5 -->
+<div class="modal-overlay" id="modal-p5">
+<div class="modal accent-case">
+  <div class="modal-header">
+    <div class="modal-meta"><span class="type-tag tag-case">事例記事</span><span class="chars-badge">2,000字</span><span style="font-size:11px;color:var(--text-soft);">Week 3 ／ 火曜</span></div>
+    <div class="modal-title">提案しても断られ続けた営業フリーランスが、<br>素質を知って受注率が上がった話</div>
+    <button class="modal-close" onclick="closeModal('p5')">✕</button>
+  </div>
+  <div class="modal-body">
+    <div class="tmpl-section"><div class="tmpl-section-title">目的</div>
+      <div class="tmpl-block"><div class="tmpl-block-content">Before/Afterで<em>具体的な変化</em>を見せる。既存事例（Sさん・32歳・不動産営業）をもとに執筆。</div></div>
+    </div>
+    <div class="tmpl-section"><div class="tmpl-section-title">構成（2,000字）</div>
+      <div class="tmpl-block"><div class="tmpl-block-label">冒頭｜200字</div><div class="tmpl-block-content"><em>「コミュニケーションは得意。なのに、なぜか契約が取れない——」</em>読者に「なぜだと思いますか？」と問いかける。</div></div>
+      <div class="tmpl-arrow">↓</div>
+      <div class="tmpl-block"><div class="tmpl-block-label">H2①「Before：どんな悩みを抱えていたか」｜500字</div><div class="tmpl-block-content">具体的な状況・数字・感情を丁寧に描写。読者が<em>「自分も同じだ」</em>と感じられるレベルで。</div></div>
+      <div class="tmpl-arrow">↓</div>
+      <div class="tmpl-block"><div class="tmpl-block-label">H2②「分析で見えてきたこと」｜600字</div><div class="tmpl-block-content">強み：コミュニケーション力 ／ 違和感：論理的に説明する。<strong>なぜその行動が逆効果だったか</strong>を論理的に。</div></div>
+      <div class="tmpl-arrow">↓</div>
+      <div class="tmpl-block"><div class="tmpl-block-label">H2③「After：何をどう変えたか」｜500字</div><div class="tmpl-block-content">対話スタイルへ変更。<em>「Sさんがオススメするなら買うよ」</em>と言われるように。説明前に売れる状態へ。</div></div>
+      <div class="tmpl-arrow">↓</div>
+      <div class="tmpl-block"><div class="tmpl-block-label">H2④「この事例から学べること」＋LP誘導｜300字</div><div class="tmpl-block-content"><em>「あなたにも、気づいていない『違和感』があるかもしれません。一緒に見つけませんか？」→ LINEリンク</em></div></div>
+    </div>
+    <div class="tmpl-note">💡 <strong>ライター指示：</strong>クライアントの許可を取った上で実名or匿名を決定。感情の変化を細かく描写し、ハウツー記事にならないよう注意。</div>
+  </div>
+</div></div>
+
+<!-- p6 -->
+<div class="modal-overlay" id="modal-p6">
+<div class="modal">
+  <div class="modal-header">
+    <div class="modal-meta"><span class="type-tag tag-concept">教育記事</span><span class="chars-badge">2,000字</span><span style="font-size:11px;color:var(--text-soft);">Week 3 ／ 金曜</span></div>
+    <div class="modal-title">自己分析ツールを3つ試しても<br>行動が変わらなかった理由</div>
+    <button class="modal-close" onclick="closeModal('p6')">✕</button>
+  </div>
+  <div class="modal-body">
+    <div class="tmpl-section"><div class="tmpl-section-title">目的</div>
+      <div class="tmpl-block"><div class="tmpl-block-content">MBTI・ストレングスファインダーなどの<em>競合ツールとの差別化</em>を自然に行い、素質分析の独自価値を伝える。</div></div>
+    </div>
+    <div class="tmpl-section"><div class="tmpl-section-title">構成（2,000字）</div>
+      <div class="tmpl-block"><div class="tmpl-block-label">冒頭｜200字</div><div class="tmpl-block-content"><em>「MBTI、ストレングスファインダー、16Personalities——全部やったのに、なぜか行動が変わらない。」</em></div></div>
+      <div class="tmpl-arrow">↓</div>
+      <div class="tmpl-block"><div class="tmpl-block-label">H2①「なぜこれらのツールで行動が変わらないのか」｜500字</div><div class="tmpl-block-content">これらは「今の性格の状態」を測るもの。<strong>「あなたはこういう人です」は分かるが「では何をすれば？」がない。</strong></div></div>
+      <div class="tmpl-arrow">↓</div>
+      <div class="tmpl-block"><div class="tmpl-block-label">H2②「素質分析との決定的な違い」｜600字</div><div class="tmpl-block-content">生まれつきの素質を見る。「違和感」に着目することで<em>具体的な行動変容</em>につながる。「知る」ではなく「使う」ための分析。</div></div>
+      <div class="tmpl-arrow">↓</div>
+      <div class="tmpl-block"><div class="tmpl-block-label">H2③＋LP誘導｜700字</div><div class="tmpl-block-content">具体例1つ。<em>「ツールで終わらない、行動につながる分析を一緒にしてみませんか？」→ LINEリンク</em></div></div>
+    </div>
+    <div class="tmpl-note">💡 <strong>ライター指示：</strong>競合ツールを否定しないこと。「目的が違う」というスタンスで書く。</div>
+  </div>
+</div></div>
+
+<!-- p7 -->
+<div class="modal-overlay" id="modal-p7">
+<div class="modal">
+  <div class="modal-header">
+    <div class="modal-meta"><span class="type-tag tag-concept">教育記事</span><span class="chars-badge">2,000字</span><span style="font-size:11px;color:var(--text-soft);">Week 4 ／ 火曜</span></div>
+    <div class="modal-title">なぜ他のフリーランスのやり方を<br>真似しても上手くいかないのか</div>
+    <button class="modal-close" onclick="closeModal('p7')">✕</button>
+  </div>
+  <div class="modal-body">
+    <div class="tmpl-section"><div class="tmpl-section-title">目的</div>
+      <div class="tmpl-block"><div class="tmpl-block-content">SNSで活躍する同年代を見て<em>焦りを感じているターゲット</em>に刺さる記事。「自分の素質を知ることが最短ルート」という結論へ。</div></div>
+    </div>
+    <div class="tmpl-section"><div class="tmpl-section-title">構成（2,000字）</div>
+      <div class="tmpl-block"><div class="tmpl-block-label">冒頭｜200字</div><div class="tmpl-block-content"><em>「月収100万円のフリーランスを見て、同じ方法を試してみた。でも、全然上手くいかない——なぜだろう？」</em></div></div>
+      <div class="tmpl-arrow">↓</div>
+      <div class="tmpl-block"><div class="tmpl-block-label">H2①「成功者の方法が自分に合わない本当の理由」｜500字</div><div class="tmpl-block-content">その方法は<strong>その人の素質</strong>に合っているから機能している。素質が違えば、同じ方法でも結果が変わる。</div></div>
+      <div class="tmpl-arrow">↓</div>
+      <div class="tmpl-block"><div class="tmpl-block-label">H2②「では何を真似すべきか」｜600字</div><div class="tmpl-block-content">方法ではなく<em>「考え方の軸」</em>を参考にする。自分の素質を知った上で、自分なりの方法を見つける。</div></div>
+      <div class="tmpl-arrow">↓</div>
+      <div class="tmpl-block"><div class="tmpl-block-label">H2③＋LP誘導｜700字</div><div class="tmpl-block-content"><em>「あなたに合った動き方、一緒に見つけませんか？」→ LINEリンク</em></div></div>
+    </div>
+    <div class="tmpl-note">💡 <strong>ライター指示：</strong>SNSインフルエンサーを批判しないこと。「視点が違っただけ」という中立的なトーンで。</div>
+  </div>
+</div></div>
+
+<!-- p8 -->
+<div class="modal-overlay" id="modal-p8">
+<div class="modal accent-case">
+  <div class="modal-header">
+    <div class="modal-meta"><span class="type-tag tag-case">事例記事</span><span class="chars-badge">2,000字</span><span style="font-size:11px;color:var(--text-soft);">Week 4 ／ 木曜</span></div>
+    <div class="modal-title">年収300万円台で停滞していた個人事業主が、<br>働き方を変えずに収入が上がった話</div>
+    <button class="modal-close" onclick="closeModal('p8')">✕</button>
+  </div>
+  <div class="modal-body">
+    <div class="tmpl-section"><div class="tmpl-section-title">目的</div>
+      <div class="tmpl-block"><div class="tmpl-block-content">平均年収データと連動した事例記事。<em>「働き方を変えずに収入が上がる」</em>というインパクトのある結果を見せる。</div></div>
+    </div>
+    <div class="tmpl-section"><div class="tmpl-section-title">構成（2,000字）</div>
+      <div class="tmpl-block"><div class="tmpl-block-label">冒頭｜200字</div><div class="tmpl-block-content"><em>「フリーランスの平均年収は約358万円。あなたは今、その数字に近いですか？」</em>Week2のデータを呼び起こして入る。</div></div>
+      <div class="tmpl-arrow">↓</div>
+      <div class="tmpl-block"><div class="tmpl-block-label">H2①「Before：努力しているのに収入が伸びない」｜500字</div><div class="tmpl-block-content">主人公のプロフィール・状況・感情を描写。<em>「スキルアップも営業も頑張っているのに…」</em>という焦り。</div></div>
+      <div class="tmpl-arrow">↓</div>
+      <div class="tmpl-block"><div class="tmpl-block-label">H2②「分析で分かった：努力の方向がズレていた」｜600字</div><div class="tmpl-block-content">強みとしていたことが実は違和感だったという発見。<strong>具体的に何がズレていたか</strong>を明示。</div></div>
+      <div class="tmpl-arrow">↓</div>
+      <div class="tmpl-block"><div class="tmpl-block-label">H2③「After：何を変えたか、どう変わったか」｜500字</div><div class="tmpl-block-content">働く時間や仕事量は変えずに<em>単価が上がった</em>。「自分らしくいられるようになった」という質的変化も。</div></div>
+      <div class="tmpl-arrow">↓</div>
+      <div class="tmpl-block"><div class="tmpl-block-label">LP誘導｜200字</div><div class="tmpl-block-content"><em>「あなたも、努力の方向を変えてみませんか？まずは無料相談から。」→ LINEリンク</em></div></div>
+    </div>
+    <div class="tmpl-note">💡 <strong>ライター指示：</strong>「働き方を変えずに」を強調しすぎず、「方向性が変わった」という本質を伝えること。魔法のような表現は避ける。</div>
+  </div>
+</div></div>
+
+
+<script>
+  function openModal(id) {
+    document.getElementById('modal-' + id).classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeModal(id) {
+    document.getElementById('modal-' + id).classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  document.querySelectorAll('.modal-overlay').forEach(o => {
+    o.addEventListener('click', e => {
+      if (e.target === o) { o.classList.remove('open'); document.body.style.overflow = ''; }
+    });
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') {
+      document.querySelectorAll('.modal-overlay.open').forEach(o => {
+        o.classList.remove('open'); document.body.style.overflow = '';
+      });
+    }
+  });
+</script>
+</body>
+</html>
